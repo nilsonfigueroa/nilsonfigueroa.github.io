@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nilson Figueroa — Periodista Cultural & Creador de Contenido</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF4D00;
+    --black: #0d0d0d;
+    --white: #F7F4EE;
+    --gray: #888077;
+    --light: #EEEBE3;
+    --dark: #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--orange);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: multiply;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(247,244,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(13,13,13,0.08);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    color: var(--black);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--orange); }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gray); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 140px 60px 80px;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    bottom: -40px; right: -20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(180px, 22vw, 320px);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(13,13,13,0.06);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 28px;
+  }
+  .hero-tag::before { content: ''; width: 32px; height: 2px; background: var(--orange); }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 10vw, 140px);
+    line-height: 0.9; letter-spacing: 0.01em;
+    margin-bottom: 32px;
+  }
+  h1 .line-italic {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic; font-weight: 400;
+    color: var(--orange); display: block;
+  }
+
+  .hero-desc {
+    font-size: 17px; line-height: 1.75;
+    color: var(--gray); max-width: 480px;
+    margin-bottom: 48px;
+  }
+  .hero-desc strong { color: var(--black); font-weight: 500; }
+
+  .hero-cta { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--orange); color: var(--white);
+    padding: 16px 32px; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    text-decoration: none; display: inline-block;
+    transition: background 0.25s;
+  }
+  .btn-primary:hover { background: var(--black); }
+
+  .btn-ghost {
+    color: var(--black); padding: 16px 32px;
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    text-decoration: none;
+    border: 1.5px solid rgba(13,13,13,0.2);
+    transition: all 0.25s;
+  }
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+
+  /* HERO CARD */
+  .hero-card {
+    background: var(--black); padding: 48px 40px;
+    position: relative; overflow: hidden;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--orange);
+  }
+  .hero-card-label {
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 32px;
+  }
+  .hero-card-stat {
+    margin-bottom: 28px; padding-bottom: 28px;
+    border-bottom: 1px solid rgba(247,244,238,0.08);
+  }
+  .hero-card-stat:last-of-type { border-bottom: none; margin-bottom: 36px; }
+  .card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px; color: var(--white);
+    line-height: 1; letter-spacing: 0.02em;
+  }
+  .card-num span { color: var(--orange); }
+  .card-label { font-size: 12px; color: rgba(247,244,238,0.4); letter-spacing: 0.08em; margin-top: 4px; }
+
+  .hero-social-row { display: flex; gap: 12px; }
+  .social-pill {
+    flex: 1; padding: 10px 12px;
+    background: rgba(247,244,238,0.06);
+    color: rgba(247,244,238,0.7);
+    text-decoration: none; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-align: center; transition: all 0.2s;
+    border: 1px solid rgba(247,244,238,0.08);
+  }
+  .social-pill:hover { background: var(--orange); color: var(--white); border-color: var(--orange); }
+
+  /* TICKER */
+  .ticker { background: var(--orange); padding: 14px 0; overflow: hidden; white-space: nowrap; }
+  .ticker-inner { display: inline-flex; animation: ticker 28s linear infinite; }
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px; letter-spacing: 0.12em;
+    color: var(--white); padding: 0 40px;
+  }
+  .ticker-item::after { content: '◆'; margin-left: 40px; opacity: 0.5; }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTIONS */
+  .section { padding: 100px 60px; max-width: 1140px; margin: 0 auto; }
+
+  .section-header { display: flex; align-items: baseline; gap: 20px; margin-bottom: 64px; }
+  .section-num { font-family: 'Bebas Neue', sans-serif; font-size: 80px; color: var(--light); line-height: 1; letter-spacing: -0.02em; }
+  .section-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 5vw, 64px); line-height: 0.95; letter-spacing: 0.02em; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; }
+  .about-text p { font-size: 16px; line-height: 1.85; color: #555; margin-bottom: 20px; }
+  .about-text p strong { color: var(--black); font-weight: 500; }
+  .about-highlight { margin-top: 36px; padding: 28px 32px; background: var(--light); border-left: 3px solid var(--orange); }
+  .about-highlight p { font-family: 'Instrument Serif', serif; font-size: 20px; font-style: italic; color: var(--black); line-height: 1.5; }
+
+  .skills-list { display: flex; flex-direction: column; gap: 0; }
+  .skill-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 0; border-bottom: 1px solid rgba(13,13,13,0.08);
+    transition: all 0.2s;
+  }
+  .skill-row:hover { padding-left: 8px; }
+  .skill-row:hover .skill-arrow { color: var(--orange); transform: translateX(4px); }
+  .skill-name-txt { font-size: 14px; font-weight: 500; color: var(--black); }
+  .skill-tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .skill-tag { font-size: 10px; letter-spacing: 0.08em; color: var(--gray); background: var(--light); padding: 4px 10px; }
+  .skill-arrow { font-size: 16px; color: var(--light); margin-left: 12px; transition: all 0.2s; }
+
+  /* CONTENT GRID */
+  .content-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; }
+  .content-card {
+    background: var(--light); padding: 48px 40px;
+    position: relative; overflow: hidden;
+    transition: background 0.3s; min-height: 280px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .content-card:hover { background: var(--black); }
+  .content-card:hover .card-platform { color: var(--orange); }
+  .content-card:hover .card-t { color: var(--white); }
+  .content-card:hover .card-d { color: rgba(247,244,238,0.5); }
+  .content-card:hover .card-link { opacity: 1; }
+
+  .content-card:first-child {
+    grid-row: span 2; background: var(--black); justify-content: flex-end;
+  }
+  .content-card:first-child .card-platform { color: var(--orange); }
+  .content-card:first-child .card-t { color: var(--white); font-size: clamp(28px, 3vw, 40px); }
+  .content-card:first-child .card-d { color: rgba(247,244,238,0.5); }
+  .content-card:first-child .card-emoji { opacity: 0.06; font-size: 160px; }
+
+  .card-emoji { position: absolute; top: 24px; right: 24px; font-size: 80px; line-height: 1; transition: opacity 0.3s; }
+  .card-platform { font-size: 10px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gray); margin-bottom: 12px; transition: color 0.3s; }
+  .card-t { font-family: 'Bebas Neue', sans-serif; font-size: clamp(22px, 2.5vw, 30px); line-height: 1.05; color: var(--black); margin-bottom: 12px; letter-spacing: 0.02em; transition: color 0.3s; }
+  .card-d { font-size: 13px; line-height: 1.6; color: var(--gray); transition: color 0.3s; max-width: 300px; }
+  .card-link { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); text-decoration: none; margin-top: 24px; opacity: 0; transition: opacity 0.3s; }
+
+  /* TIMELINE */
+  .timeline { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .tl-item {
+    padding: 40px; background: var(--light);
+    position: relative; overflow: hidden;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease, background 0.3s;
+  }
+  .tl-item.visible { opacity: 1; transform: translateY(0); }
+  .tl-item:hover { background: var(--orange); }
+  .tl-item:hover .tl-date { color: rgba(247,244,238,0.8); }
+  .tl-item:hover .tl-role { color: var(--white); }
+  .tl-item:hover .tl-company { color: rgba(247,244,238,0.6); }
+  .tl-item:hover .tl-desc { color: rgba(247,244,238,0.7); }
+  .tl-date { font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; transition: color 0.3s; }
+  .tl-role { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 0.02em; color: var(--black); margin-bottom: 6px; line-height: 1.1; transition: color 0.3s; }
+  .tl-company { font-size: 12px; color: var(--gray); margin-bottom: 16px; letter-spacing: 0.05em; transition: color 0.3s; }
+  .tl-desc { font-size: 13px; line-height: 1.7; color: #666; transition: color 0.3s; }
+
+  /* PRENSA */
+  .press-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .press-card {
+    background: var(--light); padding: 48px 40px;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 300px;
+  }
+  .press-card-featured {
+    grid-column: span 2; background: var(--black);
+    flex-direction: row; gap: 60px; align-items: center;
+  }
+  .press-card-featured:hover { background: #1a1a1a; }
+  .press-card:not(.press-card-featured):hover { background: var(--black); }
+  .press-card:not(.press-card-featured):hover .press-medium { color: var(--orange); }
+  .press-card:not(.press-card-featured):hover .press-title { color: var(--white); }
+  .press-card:not(.press-card-featured):hover .press-excerpt { color: rgba(247,244,238,0.5); }
+  .press-card:not(.press-card-featured):hover .press-read { opacity: 1; }
+
+  .press-featured-text { flex: 1; }
+  .press-featured-label {
+    display: inline-block; background: var(--orange);
+    color: var(--white); font-size: 9px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 5px 12px; margin-bottom: 20px;
+  }
+  .press-medium { font-size: 10px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; transition: color 0.3s; }
+  .press-card-featured .press-medium { color: rgba(247,244,238,0.4); }
+  .press-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(22px, 2.5vw, 34px); line-height: 1.05; letter-spacing: 0.02em; color: var(--black); margin-bottom: 14px; transition: color 0.3s; }
+  .press-card-featured .press-title { color: var(--white); font-size: clamp(28px, 3vw, 44px); }
+  .press-excerpt { font-size: 14px; line-height: 1.7; color: var(--gray); margin-bottom: 24px; transition: color 0.3s; }
+  .press-card-featured .press-excerpt { color: rgba(247,244,238,0.5); }
+  .press-meta { font-size: 11px; letter-spacing: 0.08em; color: var(--gray); margin-bottom: 28px; }
+  .press-card-featured .press-meta { color: rgba(247,244,238,0.3); }
+  .press-read {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; text-decoration: none; transition: all 0.2s;
+  }
+  .press-card-featured .press-read { background: var(--orange); color: var(--white); padding: 14px 28px; opacity: 1; }
+  .press-card-featured .press-read:hover { background: var(--white); color: var(--black); }
+  .press-card:not(.press-card-featured) .press-read { color: var(--orange); opacity: 0; }
+  .press-coming {
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center;
+    border: 2px dashed rgba(13,13,13,0.12);
+    background: transparent !important;
+  }
+  .press-coming-icon { font-size: 36px; margin-bottom: 16px; opacity: 0.3; }
+  .press-coming-text { font-size: 13px; color: var(--gray); line-height: 1.6; }
+  .press-coming-text strong { color: var(--black); font-weight: 500; }
+
+  /* CONTACT */
+  .contact-wrap {
+    background: var(--black); padding: 100px 60px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .contact-wrap::before {
+    content: 'HABLEMOS'; position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 18vw, 220px);
+    color: transparent; -webkit-text-stroke: 1px rgba(247,244,238,0.04);
+    white-space: nowrap; pointer-events: none; letter-spacing: 0.05em;
+  }
+  .contact-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--orange); margin-bottom: 24px; display: block; }
+  .contact-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px, 8vw, 110px); line-height: 0.9; color: var(--white); margin-bottom: 32px; letter-spacing: 0.01em; }
+  .contact-title em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: var(--orange); }
+  .contact-sub { font-size: 16px; color: rgba(247,244,238,0.45); max-width: 400px; margin: 0 auto 48px; line-height: 1.65; }
+  .contact-email-btn { display: inline-block; padding: 20px 48px; background: var(--orange); color: var(--white); font-size: 13px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; margin-bottom: 48px; transition: background 0.25s; }
+  .contact-email-btn:hover { background: var(--white); color: var(--black); }
+  .contact-socials { display: flex; justify-content: center; gap: 16px; }
+  .contact-social { padding: 12px 24px; border: 1px solid rgba(247,244,238,0.15); color: rgba(247,244,238,0.6); text-decoration: none; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; transition: all 0.2s; }
+  .contact-social:hover { border-color: var(--orange); color: var(--orange); }
+
+  /* FOOTER */
+  footer { background: var(--black); border-top: 1px solid rgba(247,244,238,0.06); padding: 28px 60px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: rgba(247,244,238,0.3); letter-spacing: 0.05em; }
+  footer a { color: var(--orange); text-decoration: none; }
+
+  .line-divider { height: 1px; background: rgba(13,13,13,0.08); margin: 0 60px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 28px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 120px 28px 60px; }
+    .hero-card { display: none; }
+    .section { padding: 72px 28px; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .content-grid { grid-template-columns: 1fr; }
+    .content-card:first-child { grid-row: span 1; }
+    .timeline { grid-template-columns: 1fr; }
+    .press-grid { grid-template-columns: 1fr; }
+    .press-card-featured { flex-direction: column; gap: 32px; grid-column: span 1; }
+    .contact-wrap { padding: 80px 28px; }
+    footer { flex-direction: column; gap: 10px; padding: 24px 28px; text-align: center; }
+    .line-divider { margin: 0 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">NILSON<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#contenido">Contenido</a></li>
+    <li><a href="#trayectoria">Trayectoria</a></li>
+    <li><a href="#prensa">Prensa</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding-top:140px; max-width:100%; padding-left:60px; padding-right:60px;">
+  <div class="hero-bg-text">MUSIC</div>
+  <div style="animation: fadeUp 0.7s ease both;">
+    <div class="hero-tag">Madrid · Venezuela · Cultura Pop</div>
+    <h1>
+      NILSON
+      <span class="line-italic">Figueroa</span>
+    </h1>
+    <p class="hero-desc">
+      Periodista digital y comunicador audiovisual con <strong>más de 12 años</strong> contando historias desde la radio, la televisión y las plataformas digitales. Especializado en <strong>música, cultura pop y entretenimiento</strong>.
+    </p>
+    <div class="hero-cta">
+      <a href="#contenido" class="btn-primary">Ver mi contenido</a>
+      <a href="mailto:nilsonfigueroa21@gmail.com" class="btn-ghost">Contactar</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="hero-card-label">En números</div>
+    <div class="hero-card-stat">
+      <div class="card-num">12<span>+</span></div>
+      <div class="card-label">AÑOS DE EXPERIENCIA</div>
+    </div>
+    <div class="hero-card-stat">
+      <div class="card-num">3</div>
+      <div class="card-label">PLATAFORMAS ACTIVAS</div>
+    </div>
+    <div class="hero-card-stat">
+      <div class="card-num">ES·PE·VE</div>
+      <div class="card-label">PAÍSES TRABAJADOS</div>
+    </div>
+    <div class="hero-social-row">
+      <a href="https://www.tiktok.com/@nilsonfigueroa" target="_blank" class="social-pill">TikTok</a>
+      <a href="https://www.instagram.com/nilsonfigueroa/" target="_blank" class="social-pill">IG</a>
+      <a href="https://www.youtube.com/channel/UCf9ICfUse96K2tUXER5n-QA" target="_blank" class="social-pill">YT</a>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Periodismo Digital</span>
+    <span class="ticker-item">Cultura Pop</span>
+    <span class="ticker-item">Música</span>
+    <span class="ticker-item">Locución Profesional</span>
+    <span class="ticker-item">Producción Audiovisual</span>
+    <span class="ticker-item">Storytelling</span>
+    <span class="ticker-item">Crónicas y Reseñas</span>
+    <span class="ticker-item">TikTok · Instagram · YouTube</span>
+    <span class="ticker-item">Madrid</span>
+    <span class="ticker-item">Periodismo Digital</span>
+    <span class="ticker-item">Cultura Pop</span>
+    <span class="ticker-item">Música</span>
+    <span class="ticker-item">Locución Profesional</span>
+    <span class="ticker-item">Producción Audiovisual</span>
+    <span class="ticker-item">Storytelling</span>
+    <span class="ticker-item">Crónicas y Reseñas</span>
+    <span class="ticker-item">TikTok · Instagram · YouTube</span>
+    <span class="ticker-item">Madrid</span>
+  </div>
+</div>
+
+<!-- SOBRE MI -->
+<div class="section fade-up" id="sobre-mi">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Quién soy</div>
+      <div class="section-title">SOBRE MÍ</div>
+    </div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Soy comunicador social y periodista digital venezolano radicado en <strong>Madrid</strong>. Empecé en radio cuando el streaming ni existía, y fui de los primeros en Venezuela en apostar por el audio online con <strong>Radio Icónica</strong>.</p>
+      <p>He trabajado frente al micrófono y frente a cámara en Venezuela, Perú y España. Hoy creo contenido sobre <strong>música, cultura pop y entretenimiento</strong> con el mismo rigor periodístico que aprendí en la radio: cada pieza tiene un ángulo, una voz y un porqué.</p>
+      <p>No solo publico. <strong>Produzco</strong> — guion, grabación, edición y distribución. Solo. Sin equipo. Eso dice bastante.</p>
+      <div class="about-highlight">
+        <p>"La diferencia entre un creador de contenido y un periodista cultural es que uno persigue tendencias, el otro las explica."</p>
+      </div>
+    </div>
+    <div class="skills-list">
+      <div class="skill-row">
+        <div>
+          <div class="skill-name-txt">Periodismo Digital</div>
+          <div class="skill-tags"><span class="skill-tag">Redacción</span><span class="skill-tag">Guionismo</span><span class="skill-tag">Editorial</span></div>
+        </div>
+        <span class="skill-arrow">→</span>
+      </div>
+      <div class="skill-row">
+        <div>
+          <div class="skill-name-txt">Producción Audiovisual</div>
+          <div class="skill-tags"><span class="skill-tag">Final Cut</span><span class="skill-tag">Audition</span><span class="skill-tag">CapCut</span></div>
+        </div>
+        <span class="skill-arrow">→</span>
+      </div>
+      <div class="skill-row">
+        <div>
+          <div class="skill-name-txt">Locución Profesional</div>
+          <div class="skill-tags"><span class="skill-tag">Radio</span><span class="skill-tag">TV</span><span class="skill-tag">On-camera</span></div>
+        </div>
+        <span class="skill-arrow">→</span>
+      </div>
+      <div class="skill-row">
+        <div>
+          <div class="skill-name-txt">Redes Sociales</div>
+          <div class="skill-tags"><span class="skill-tag">TikTok</span><span class="skill-tag">Instagram</span><span class="skill-tag">YouTube</span></div>
+        </div>
+        <span class="skill-arrow">→</span>
+      </div>
+      <div class="skill-row">
+        <div>
+          <div class="skill-name-txt">Idiomas</div>
+          <div class="skill-tags"><span class="skill-tag">Español nativo</span><span class="skill-tag">Inglés B2</span></div>
+        </div>
+        <span class="skill-arrow">→</span>
+      </div>
+      <div class="skill-row">
+        <div>
+          <div class="skill-name-txt">Diseño y Visual</div>
+          <div class="skill-tags"><span class="skill-tag">Photoshop</span><span class="skill-tag">Canva</span></div>
+        </div>
+        <span class="skill-arrow">→</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="line-divider"></div>
+
+<!-- CONTENIDO -->
+<div class="section fade-up" id="contenido">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Mi trabajo</div>
+      <div class="section-title">CONTENIDO</div>
+    </div>
+  </div>
+  <div class="content-grid">
+    <div class="content-card">
+      <div class="card-emoji">🎵</div>
+      <div>
+        <div class="card-platform">TikTok · Instagram · YouTube</div>
+        <div class="card-t">Música y Cultura Pop Digital</div>
+        <div class="card-d">Análisis, tendencias y coberturas culturales con criterio periodístico y formato nativo de cada plataforma.</div>
+        <a href="https://www.tiktok.com/@nilsonfigueroa" target="_blank" class="card-link">Ver en TikTok →</a>
+      </div>
+    </div>
+    <div class="content-card">
+      <div class="card-emoji">🎤</div>
+      <div>
+        <div class="card-platform">YouTube</div>
+        <div class="card-t">Entrevistas y Coberturas Culturales</div>
+        <div class="card-d">Formato largo con profundidad editorial sobre artistas y eventos.</div>
+        <a href="https://www.youtube.com/channel/UCf9ICfUse96K2tUXER5n-QA" target="_blank" class="card-link">Ver canal →</a>
+      </div>
+    </div>
+    <div class="content-card">
+      <div class="card-emoji">📻</div>
+      <div>
+        <div class="card-platform">Radio · Podcast</div>
+        <div class="card-t">Producción Radial y Audio</div>
+        <div class="card-d">4+ años en radio FM y cofundador de una de las primeras radios online de Venezuela.</div>
+      </div>
+    </div>
+    <div class="content-card">
+      <div class="card-emoji">🎬</div>
+      <div>
+        <div class="card-platform">Televisión · Willax TV</div>
+        <div class="card-t">Talento On-Camera y Producción TV</div>
+        <div class="card-d">Producción audiovisual y presentación en programas de televisión nacional en Perú.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="line-divider"></div>
+
+<!-- TRAYECTORIA -->
+<div class="section fade-up" id="trayectoria">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Historial profesional</div>
+      <div class="section-title">TRAYECTORIA</div>
+    </div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date">2017 – Actualidad</div>
+      <div class="tl-role">Creador de Contenido Digital y Periodista Cultural</div>
+      <div class="tl-company">Canal propio · Madrid, España</div>
+      <div class="tl-desc">Producción integral sobre música, cultura pop y entretenimiento para Instagram, TikTok y YouTube.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2016 – 2018</div>
+      <div class="tl-role">Asistente de Producción · Talento On-Camera</div>
+      <div class="tl-company">Soho Producciones / Willax TV · Lima, Perú</div>
+      <div class="tl-desc">Producción audiovisual para televisión y plataformas digitales. Programa Soho Color Music.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2012 – 2016</div>
+      <div class="tl-role">Locutor y Productor de Radio</div>
+      <div class="tl-company">Spazio 100.3 FM · Maracay, Venezuela</div>
+      <div class="tl-desc">Programas de música y cultura, curaduría musical y coordinación de artistas nacionales e internacionales.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2010 – 2014</div>
+      <div class="tl-role">Co-fundador y Productor</div>
+      <div class="tl-company">Radio Icónica — Radio Web · Venezuela</div>
+      <div class="tl-desc">Una de las primeras radios online de Venezuela, especializada en música independiente.</div>
+    </div>
+  </div>
+</div>
+
+<div class="line-divider"></div>
+
+<!-- PRENSA -->
+<div class="section fade-up" id="prensa">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Publicaciones y Crónicas</div>
+      <div class="section-title">PRENSA ESCRITA</div>
+    </div>
+  </div>
+  <div class="press-grid">
+    <div class="press-card press-card-featured">
+      <div class="press-featured-text">
+        <span class="press-featured-label">Crónica destacada</span>
+        <div class="press-medium">Arepa Volátil · Reseñas · Marzo 2026</div>
+        <div class="press-title">2 Minutos en Madrid: 40 años de punk y una noche inolvidable en la Sala But</div>
+        <div class="press-excerpt">Crónica del concierto de la legendaria banda argentina en Madrid. Una sala repleta de latinos y madrileños unidos por tres acordes, mucha distorsión y letras que todavía duelen donde tienen que doler.</div>
+        <div class="press-meta">Publicado en arepavolatil.com · Corresponsal Madrid</div>
+        <a href="https://arepavolatil.com/2-minutos-madrid-sala-but-cronica/" target="_blank" class="press-read">Leer crónica completa →</a>
+      </div>
+    </div>
+    <div class="press-card press-coming">
+      <div class="press-coming-icon">✍️</div>
+      <div class="press-coming-text"><strong>Próximas publicaciones</strong><br>Nuevas crónicas y reseñas en camino. Sígueme en redes para no perderte nada.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<div class="contact-wrap" id="contacto">
+  <span class="contact-tag">Disponible para proyectos</span>
+  <h2 class="contact-title">TIENES UN<br><em>proyecto?</em></h2>
+  <p class="contact-sub">Abierto a colaboraciones, proyectos editoriales, creación de contenido y oportunidades en medios digitales.</p>
+  <a href="mailto:nilsonfigueroa21@gmail.com" class="contact-email-btn">nilsonfigueroa21@gmail.com</a>
+  <div class="contact-socials">
+    <a href="https://www.tiktok.com/@nilsonfigueroa" target="_blank" class="contact-social">TikTok</a>
+    <a href="https://www.instagram.com/nilsonfigueroa/" target="_blank" class="contact-social">Instagram</a>
+    <a href="https://www.youtube.com/channel/UCf9ICfUse96K2tUXER5n-QA" target="_blank" class="contact-social">YouTube</a>
+  </div>
+</div>
+
+<footer>
+  <span>2025 Nilson Figueroa</span>
+  <span>Madrid, España · nilsonfigueroa21@gmail.com</span>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = (e.clientX - 5) + 'px';
+    cursor.style.top = (e.clientY - 5) + 'px';
+  });
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.style.transform = 'scale(3)');
+    el.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.tl-item, .fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
